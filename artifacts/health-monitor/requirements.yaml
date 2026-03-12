@@ -1,0 +1,20 @@
+packages:
+  "recharts": "Required for health metric data visualization (line, bar, area charts)"
+  "framer-motion": "Required for premium dashboard animations, staggers, and micro-interactions"
+  "date-fns": "Required for formatting timestamps and dates elegantly"
+  "zustand": "Required for simplified global state management (auth tokens, device connection)"
+  "@hookform/resolvers": "Required for Zod form validation integration"
+  "react-hook-form": "Required for robust form state management"
+
+images:
+  - path: "artifacts/health-monitor/public/images/login-bg.png"
+    description: "Abstract dark medical technology background with glowing blue and teal data nodes, futuristic healthcare AI concept, highly detailed, dark mode"
+    aspect_ratio: "16:9"
+  - path: "artifacts/health-monitor/public/images/logo.png"
+    description: "Minimalist futuristic medical heartbeat pulse icon in bright neon cyan on a completely transparent background, flat vector style, premium tech logo"
+    aspect_ratio: "1:1"
+
+notes:
+  - Authentication relies on standard Bearer token in headers. State managed by Zustand and localStorage.
+  - WebSocket assumes connection to ws://[hostname]/ws/sensor-data
+  - Using Recharts instead of Chart.js as requested.

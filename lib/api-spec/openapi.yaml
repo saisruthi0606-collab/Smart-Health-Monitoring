@@ -1,22 +1,28 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AI Smart Health Monitoring API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: device
+    description: Device management
+  - name: monitoring
+    description: Health monitoring
+  - name: alerts
+    description: Health alerts
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +30,240 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: User registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout user
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /device/connect:
+    post:
+      operationId: connectDevice
+      tags: [device]
+      summary: Connect a wearable device
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectDeviceRequest"
+      responses:
+        "200":
+          description: Device connected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeviceStatus"
+
+  /device/disconnect:
+    post:
+      operationId: disconnectDevice
+      tags: [device]
+      summary: Disconnect device
+      responses:
+        "200":
+          description: Device disconnected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /device/status:
+    get:
+      operationId: getDeviceStatus
+      tags: [device]
+      summary: Get device status
+      responses:
+        "200":
+          description: Device status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeviceStatus"
+
+  /monitoring/health-status:
+    get:
+      operationId: getHealthStatus
+      tags: [monitoring]
+      summary: Get current health status
+      responses:
+        "200":
+          description: Current health metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthMetrics"
+
+  /monitoring/activity:
+    get:
+      operationId: getActivityPrediction
+      tags: [monitoring]
+      summary: Get AI activity prediction
+      responses:
+        "200":
+          description: Activity prediction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActivityPrediction"
+
+  /monitoring/history:
+    get:
+      operationId: getHealthHistory
+      tags: [monitoring]
+      summary: Get health metric history
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: Historical metrics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HealthMetrics"
+
+  /alerts:
+    get:
+      operationId: getAlerts
+      tags: [alerts]
+      summary: Get health alerts
+      parameters:
+        - name: unreadOnly
+          in: query
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HealthAlert"
+
+  /alerts/emergency:
+    post:
+      operationId: sendEmergencyAlert
+      tags: [alerts]
+      summary: Send emergency alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmergencyAlertRequest"
+      responses:
+        "200":
+          description: Alert sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /alerts/{alertId}/read:
+    post:
+      operationId: markAlertRead
+      tags: [alerts]
+      summary: Mark alert as read
+      parameters:
+        - name: alertId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Alert marked as read
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +274,198 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+
+    RegisterRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        fullName:
+          type: string
+      required:
+        - username
+        - email
+        - password
+        - fullName
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        token:
+          type: string
+      required:
+        - user
+        - token
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+        fullName:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - username
+        - email
+        - fullName
+        - createdAt
+
+    ConnectDeviceRequest:
+      type: object
+      properties:
+        deviceName:
+          type: string
+        demoMode:
+          type: boolean
+      required:
+        - deviceName
+
+    DeviceStatus:
+      type: object
+      properties:
+        connected:
+          type: boolean
+        deviceName:
+          type: string
+        demoMode:
+          type: boolean
+        connectedAt:
+          type: string
+      required:
+        - connected
+
+    HealthMetrics:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        heartRate:
+          type: number
+        bodyTemperature:
+          type: number
+        accelerometerX:
+          type: number
+        accelerometerY:
+          type: number
+        accelerometerZ:
+          type: number
+        stepCount:
+          type: integer
+        activity:
+          type: string
+        sleepStatus:
+          type: string
+        healthScore:
+          type: number
+        timestamp:
+          type: string
+      required:
+        - heartRate
+        - bodyTemperature
+        - accelerometerX
+        - accelerometerY
+        - accelerometerZ
+        - stepCount
+        - activity
+        - sleepStatus
+        - healthScore
+        - timestamp
+
+    ActivityPrediction:
+      type: object
+      properties:
+        activity:
+          type: string
+        confidence:
+          type: number
+        probabilities:
+          type: object
+          additionalProperties:
+            type: number
+        modelUsed:
+          type: string
+      required:
+        - activity
+        - confidence
+        - probabilities
+        - modelUsed
+
+    HealthAlert:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        type:
+          type: string
+          enum: [high_heart_rate, low_heart_rate, fall_detected, inactivity, temperature_anomaly, emergency]
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        message:
+          type: string
+        isRead:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - severity
+        - message
+        - isRead
+        - createdAt
+
+    EmergencyAlertRequest:
+      type: object
+      properties:
+        message:
+          type: string
+        location:
+          type: string
+      required:
+        - message

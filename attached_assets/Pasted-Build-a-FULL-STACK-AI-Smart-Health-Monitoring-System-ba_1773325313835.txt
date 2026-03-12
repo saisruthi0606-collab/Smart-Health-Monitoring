@@ -1,0 +1,175 @@
+Build a FULL-STACK AI Smart Health Monitoring System based on IoMT (Internet of Medical Things).
+
+The application should simulate a wearable health monitoring platform with AI activity recognition and real-time dashboard.
+
+--------------------------------
+TECH STACK
+
+Frontend
+- React.js
+- TailwindCSS
+- Chart.js for visualization
+- WebSocket for device connection
+
+Backend
+- Python FastAPI
+- WebSocket for real-time streaming
+- TensorFlow or PyTorch for AI models
+- MongoDB database
+
+--------------------------------
+CORE FEATURES
+
+1. Authentication
+Login + Registration system.
+After login redirect to dashboard.
+
+2. Home Page
+Display user profile.
+Button to connect wearable device.
+Show device name when connected.
+Provide "Demo Mode" if no device.
+
+3. Device Connection Module
+Simulate smartwatch connection.
+
+If no device:
+simulate sensor data every 2 seconds.
+
+Simulated data must include:
+- heart rate
+- body temperature
+- accelerometer values
+- step count
+- movement activity
+- sleep status
+
+Use WebSocket to stream this data to the frontend.
+
+4. Real-Time Dashboard
+Display live health monitoring:
+
+Cards:
+- Heart Rate
+- Activity Detection
+- Health Score
+- Movement Status
+- Sleep Detection
+- Abnormal Condition Detection
+
+Charts using Chart.js:
+- Heart Rate Graph
+- Activity Classification
+- Daily Health Trends
+
+5. Alerts Page
+Display abnormal health alerts.
+
+Trigger alerts when:
+- abnormal heart rate
+- fall detection
+- long inactivity
+
+Send alerts via:
+- UI popup
+- simulated SMS
+- simulated email.
+
+--------------------------------
+AI ACTIVITY DETECTION
+
+Load datasets:
+- UCI HAR dataset
+- MHEALTH dataset
+
+Implement preprocessing:
+- normalization
+- feature extraction
+- sensor mapping
+
+Train models:
+- CNN
+- LSTM
+- DNN
+
+Create ensemble prediction combining model outputs.
+
+Activities detected:
+walking
+sitting
+standing
+running
+sleeping
+fall detection
+
+--------------------------------
+BIG DATA PIPELINE (SIMULATION)
+
+Implement MapReduce-style pipeline:
+
+1. Data splitting
+2. Feature selection
+3. AI classification
+4. Activity prediction
+
+--------------------------------
+BACKEND API
+
+POST /connect-device
+POST /stream-sensor-data
+GET /health-status
+GET /activity-prediction
+POST /emergency-alert
+
+--------------------------------
+PROJECT STRUCTURE
+
+/frontend
+  components
+  pages
+  charts
+
+/backend
+  main.py
+  websocket_server.py
+  dataset_loader.py
+  alert_system.py
+  ai_models/
+
+--------------------------------
+DEMO MODE
+
+Add button "Start Demo Mode".
+
+When enabled:
+- simulate wearable sensor data
+- stream data every 2 seconds
+- update dashboard in real-time
+
+--------------------------------
+UI DESIGN
+
+Design UI similar to Apple Health / Fitbit dashboard.
+
+Use:
+- modern cards
+- real-time charts
+- alert notifications
+- responsive layout
+
+--------------------------------
+OUTPUT
+
+Generate complete working code:
+
+Frontend:
+React + Tailwind dashboard
+
+Backend:
+FastAPI server
+WebSocket streaming
+AI model scripts
+Dataset loader
+Demo sensor simulator
+
+Include instructions to run the system inside Replit.
