@@ -15,7 +15,7 @@ interface AuthenticatedClient {
 const clients = new Map<WebSocket, AuthenticatedClient>();
 
 export function createWebSocketServer(server: http.Server): WebSocketServer {
-  const wss = new WebSocketServer({ server, path: "/ws/sensor-data" });
+  const wss = new WebSocketServer({ server, path: "/api/ws/sensor-data" });
 
   wss.on("connection", (ws, req) => {
     console.log("[WS] New connection attempt");
@@ -106,7 +106,7 @@ export function createWebSocketServer(server: http.Server): WebSocketServer {
     });
   });
 
-  console.log("[WS] WebSocket server initialized at /ws/sensor-data");
+  console.log("[WS] WebSocket server initialized at /api/ws/sensor-data");
   return wss;
 }
 
